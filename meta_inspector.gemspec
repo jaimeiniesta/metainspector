@@ -23,7 +23,7 @@ Gem::Specification.new do |gem|
   gem.add_dependency 'faraday-gzip', '>= 0.1', '< 4.0'
   gem.add_dependency 'faraday-http-cache', '>= 2.8', '< 4.0'
   gem.add_dependency 'faraday-retry', '~> 2.0'
-  gem.add_dependency 'addressable', '~> 2.9.1'
+  gem.add_dependency 'addressable', '>= 2.9.1', '< 2.11'
   gem.add_dependency 'base64', '~> 0.3'
   gem.add_dependency 'fastimage', '~> 2.2'
   gem.add_dependency 'nesty', '~> 1.0'

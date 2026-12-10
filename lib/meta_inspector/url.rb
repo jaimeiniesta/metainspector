@@ -78,6 +78,10 @@ module MetaInspector
     # can change the resource (RFC 3986, 2.2). Only what can't be sent is escaped.
     def self.normalize(uri)
       normalized = uri.normalize
+      # Addressable 2.10 leaves a host it cannot convert to ASCII
+      # percent-encoded, where earlier versions raised.
+      raise Addressable::URI::InvalidURIError, "Invalid host: '#{uri.host}'" if normalized.host&.include?('%')
+
       normalized.query = escape_query(uri.query) if uri.query
       normalized.to_s
     end
