@@ -29,7 +29,7 @@ Gem::Specification.new do |gem|
   gem.add_dependency 'nesty', '~> 1.0'
 
   gem.add_development_dependency 'rspec', '~> 3.11'
-  gem.add_development_dependency 'webmock', '~> 3.17'
+  gem.add_development_dependency 'webmock', '~> 4.4'
   gem.add_development_dependency 'rake', '~> 13.0'
   gem.add_development_dependency 'pry', '~> 0.14'
   gem.add_development_dependency 'rubocop', '~> 1.34'
