@@ -1,5 +1,10 @@
 # MetaInspector Changelog
 
+## [Changes in 6.0.1](https://github.com/jaimeiniesta/metainspector/compare/v6.0.0...v6.0.1)
+
+* Allow addressable 2.10, which fixes [14 security advisories](https://github.com/sporkmonger/addressable/blob/main/CHANGELOG.md#v2.10.0). The `~> 2.9.1` requirement kept applications on 2.9.2. Run `bundle update addressable` to get it, since 2.9.1 and 2.9.2 are still allowed (#636).
+* Reject URLs whose host is still percent-encoded after normalizing, such as `http://exa%20mple.com/`, with any allowed addressable version. `MetaInspector.new` raises `MetaInspector::ParserError` for them unless you pass `normalize_url: false`, and `links` leaves them out. This applies to every scheme, so links like `http+unix://%2Fvar%2Frun%2Fx.sock/` are left out too (#636).
+
 ## [Changes in 6.0.0](https://github.com/jaimeiniesta/metainspector/compare/v5.22.0...v6.0.0)
 
 * **Breaking:** `max_image_downloads` defaults to `20` instead of `nil` (unlimited), so a page with many images no longer decides how many requests `images.with_size`, `images.largest` and `images.best` make. Images past the limit that lack HTML dimensions get `[0, 0]` and can't win `largest`. Pass `max_image_downloads: nil` to keep downloading every image (#600).
